@@ -6,9 +6,39 @@
     <link rel ="stylesheet" type="text/css" href="styles/styles.css">
 </head>
 <body>
-    <h1>Hello World </h1>
+    <div class="navbar">
+        <div class="navbar-content">
+            <div class="logo" id="header">
+                <img src="" alt="Logo">
+                <img src="" alt="Name of the company">
+            </div>
 
-    <h3>Edit out nyu lng guys kaya nyu yan ehehheheheh</h3>
+            <div class="nav-buttons" >
+                <a href="index.html" id="current"> Home</a>
+                <a href="AboutUs.html">About Us</a>
+                <a href="Services.html">Services</a>
+                <a href="Gallery.html">Gallery</a>
+                <a href="ContactUs.html">Contact us</a>
+            </div>
+        </div>
+    </div> 
 
+    <button class="sidebar-toggle" type="button" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar" aria-hidden="true">
+        <h2>Menu</h2>
+        <div class="sidebar-item">Profile</div>
+        <div class="sidebar-item">Settings</div>
+        <div class="sidebar-item">Notifications</div>
+        <div class="sidebar-item">Projects</div>
+
+        <div id="Footer_account"></div>
+    </aside>
+
+    <script src="scripts/scripts.js"></script>
 </body>
 </html>
