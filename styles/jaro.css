@@ -64,7 +64,7 @@ header {
   font:
     9px/2 "Space Mono",
     monospace;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
 }
 nav {
     position: fixed;
@@ -300,7 +300,6 @@ button {
 .fireflies {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(square, #fff, transparent);
   box-shadow: none;
 }
 .fireflies:before,
@@ -342,7 +341,7 @@ button {
 .hero-copy .eyebrow {
   font-size: 12px;
   color: #f0efcf;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
 }
 .hero-copy h1 {
   font:
@@ -812,7 +811,7 @@ footer a {
 }
 .brand-sub {
   font-size: 12px;
-  letter-spacing: 0.4px;
+  letter-spacing: 1px;
 }
 .homepage-caption,
 .coordinates,
@@ -941,6 +940,15 @@ body {
   animation: none;
   transition: none;
 }
+.surface .falling-leaves {
+  z-index: 1;
+}
+.surface .falling-leaves img {
+  animation: leaf-fall 22s linear infinite;
+}
+.surface .hero-copy {
+  z-index: 2;
+}
 /* The opening and void share #050606 so the chasm has no closing edge. */
 .threshold {
   background: #050606;
@@ -953,6 +961,37 @@ body {
   background: #050606;
   border: 0;
   padding: 20px max(9%, calc((100vw - 1050px) / 2)) 0;
+}
+.falling-leaves {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+.falling-leaves img {
+  position: absolute;
+  top: -50px;
+  width: 42px;
+  height: auto;
+  image-rendering: pixelated;
+  opacity: 0.8;
+  animation: leaf-fall 22s linear infinite;
+}
+.falling-leaves img:nth-child(1) { left: 10%; animation-delay: -4s; --drift: 12vw; }
+.falling-leaves img:nth-child(2) { left: 30%; animation-delay: -17s; --drift: -8vw; }
+.falling-leaves img:nth-child(3) { left: 55%; animation-delay: -9s; --drift: 10vw; }
+.falling-leaves img:nth-child(4) { left: 75%; animation-delay: -13s; --drift: -12vw; }
+.falling-leaves img:nth-child(5) { left: 92%; animation-delay: -2s; --drift: -6vw; }
+.falling-leaves img:nth-child(6) { left: 18%; animation-delay: -12s; --drift: -10vw; }
+.falling-leaves img:nth-child(7) { left: 42%; animation-delay: -6s; --drift: 8vw; }
+.falling-leaves img:nth-child(8) { left: 63%; animation-delay: -19s; --drift: -7vw; }
+.falling-leaves img:nth-child(9) { left: 83%; animation-delay: -10s; --drift: 11vw; }
+.falling-leaves img:nth-child(10) { left: 97%; animation-delay: -15s; --drift: -9vw; }
+@keyframes leaf-fall {
+  to {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(720deg);
+  }
 }
 .underground::before,
 .underground::after,
@@ -1239,5 +1278,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .pixel-heart {
     animation: none;
+  }
+  .falling-leaves {
+    display: none;
   }
 }

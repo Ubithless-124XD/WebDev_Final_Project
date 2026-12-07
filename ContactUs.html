@@ -10,17 +10,17 @@
 
 <body>
     <header>
-        <nav>
+        <nav aria-label="Primary navigation">
             <ul class="nav-side">
                 <li><a href="AboutUs.html">About Us</a></li>
                 <li><a href="ProductsandServices.html">Services</a></li>
             </ul>
-                <a href="JaroAnimationStudio.html">
-                    <img src="Assets/JaroAnimationStudio.jpg" alt="logo" id="logo"/>
-                </a>
+            <a href="JaroAnimationStudio.html" aria-label="Jaro Animation Studio home">
+                <img src="Assets/JaroAnimationStudio.jpg" alt="" id="logo">
+            </a>
             <ul class="nav-side">
                 <li><a href="Gallery.html">Gallery</a></li>
-                <li><a href="ContactUs.html">Contact Us</a></li>
+                <li><a href="ContactUs.html" aria-current="page">Contact Us</a></li>
             </ul>
         </nav>
     </header>
@@ -75,29 +75,31 @@
                     </div>
 
                     <div class="row">
-                        <div>
-                            <label for="gender">Gender:</label>
+                        <fieldset class="choice-fieldset">
+                            <legend>Gender:</legend>
                             <div class="radio-group">
                                 <label><input type="radio" name="gender" value="male" required> Male</label>
                                 <label><input type="radio" name="gender" value="female"> Female</label>
                                 <label><input type="radio" name="gender" value="other"> Prefer not to say</label>
                             </div>
-                        </div>
-                        <label for="position">Position Applying For:</label>
-                        <div class="checkbox-group"> 
-                            <div>
-                                <label for="positionAnimator">Animator</label>
-                                <input type="checkbox" id="positionAnimator" name="positionAnimator" value="Animator">
+                        </fieldset>
+                        <fieldset class="position-fieldset">
+                            <legend>Position Applying For:</legend>
+                            <div class="checkbox-group">
+                                <div>
+                                    <label for="positionAnimator">Animator</label>
+                                    <input type="checkbox" id="positionAnimator" name="positionAnimator" value="Animator">
+                                </div>
+                                <div>
+                                    <label for="positionIllustrator">Illustrator</label>
+                                    <input type="checkbox" id="positionIllustrator" name="positionIllustrator" value="Illustrator">
+                                </div>
+                                <div>
+                                    <label for="positionGraphicDesigner">Graphic Designer</label>
+                                    <input type="checkbox" id="positionGraphicDesigner" name="positionGraphicDesigner" value="GraphicDesigner">
+                                </div>
                             </div>
-                            <div>
-                                <label for="positionIllustrator">Illustrator</label>
-                                <input type="checkbox" id="positionIllustrator" name="positionIllustrator" value="Illustrator">
-                            </div>    
-                            <div>
-                                <label for="positionGraphicDesigner">Graphic Designer</label>
-                                <input type="checkbox" id="positionGraphicDesigner" name="positionGraphicDesigner" value="GraphicDesigner">
-                            </div> 
-                        </div>
+                        </fieldset>
                     </div>
 
                     <div class="row single-field">
@@ -150,6 +152,7 @@
                             <p>Monday - Friday<br>9:00 AM - 5:00 PM</p>
                         </div>
                     </div>
+                </div>
             </section>
             <footer id="footer">
             <p>&copy; 2026 Jaro Animation Studio | All Rights Reserved</p>
@@ -159,7 +162,6 @@
 </html>
 
     
-
 
 
 

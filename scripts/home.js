@@ -5,26 +5,39 @@ let paused = reducedMotion.matches;
 
 function applyMotion() {
   document.body.classList.toggle('motion-paused', paused);
-  motionButton.setAttribute('aria-pressed', String(paused));
-  motionButton.setAttribute('aria-label', paused ? 'Play bottom background video' : 'Pause bottom background video');
-  motionButton.textContent = paused ? 'Play video ▷' : 'Pause video Ⅱ';
+
+  if (motionButton) {
+    motionButton.setAttribute('aria-pressed', String(paused));
+    motionButton.setAttribute('aria-label', paused ? 'Play bottom background video' : 'Pause bottom background video');
+    motionButton.textContent = paused ? 'Play video ▷' : 'Pause video Ⅱ';
+  }
+
+  if (!depthVideo) return;
+
   if (paused) depthVideo.pause();
   else depthVideo.play().catch(() => {
     // The poster remains visible when the browser blocks autoplay.
   });
 }
 
-motionButton.addEventListener('click', () => {
-  paused = !paused;
-  applyMotion();
-});
+if (motionButton) {
+  motionButton.addEventListener('click', () => {
+    paused = !paused;
+    applyMotion();
+  });
+}
+
 reducedMotion.addEventListener('change', (event) => {
   paused = event.matches;
   applyMotion();
 });
-depthVideo.addEventListener('loadeddata', () => {
-  if (paused) depthVideo.pause();
-});
+
+if (depthVideo) {
+  depthVideo.addEventListener('loadeddata', () => {
+    if (paused) depthVideo.pause();
+  });
+}
+
 document.querySelectorAll('.art-frame img').forEach((image) => {
   image.addEventListener('error', () => {
     const fallback = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -35,6 +48,7 @@ document.querySelectorAll('.art-frame img').forEach((image) => {
     image.replaceWith(fallback);
   });
 });
+
 document.querySelectorAll('.forest-scene img').forEach((image) => {
   image.addEventListener('error', () => {
     const fallback = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -45,4 +59,5 @@ document.querySelectorAll('.forest-scene img').forEach((image) => {
     image.replaceWith(fallback);
   });
 });
+
 applyMotion();

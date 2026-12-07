@@ -1,16 +1,14 @@
 nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(to bottom, rgba(19, 18, 18, 0.914) 0%, rgba(246, 240, 240, 0) 100%);
-    width: 100%;
-    font-weight: bold;
-    z-index: 10;
-    padding: 10px 20px;
-    box-sizing: border-box;
     position: fixed;
     top: 0;
-    
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px clamp(20px, 5vw, 72px);
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(10, 10, 9, 0.96), rgba(10, 10, 9, 0));
 }
 
 body {
@@ -28,29 +26,61 @@ section {
 }
 
 #logo {
-    height: 90px;
-    width: 90px;
+    display: block;
+    width: 82px;
+    height: 82px;
+    border: 2px solid rgba(217, 182, 111, 0.65);
     border-radius: 50%;
     object-fit: cover;
-    display: block;
 }
 
 .nav-side {
     display: flex;
+    gap: clamp(18px, 5vw, 76px);
+    margin: 0;
+    padding: 0;
     list-style: none;
 }
 
 .nav-side a {
-    color: white;
-    text-align: center;
-    padding: 30px 90px;
+    display: block;
+    padding: 14px 10px;
+    color: #fff;
+    font: 700 0.82rem/1.2 monospace;
+    letter-spacing: 0.08em;
     text-decoration: none;
-    font-family: monospace;
+    text-transform: uppercase;
 }
 
-.nav-side a:hover {
-  background: rgba(238, 237, 237, 0.286);
-  border-radius: 20%;
+.nav-side a:hover,
+.nav-side a:focus-visible,
+.nav-side a[aria-current="page"] {
+    color: #f7e4ad;
+    text-decoration: underline;
+    text-decoration-color: #d9b66f;
+    text-underline-offset: 7px;
+}
+
+@media (max-width: 800px) {
+    nav {
+        position: absolute;
+        padding: 10px 12px;
+    }
+
+    #logo {
+        width: 62px;
+        height: 62px;
+    }
+
+    .nav-side {
+        gap: 3px;
+    }
+
+    .nav-side a {
+        padding: 10px 5px;
+        font-size: 0.62rem;
+        letter-spacing: 0;
+    }
 }
 
 
@@ -216,10 +246,28 @@ textarea {
     height: 120px;
 }
 
-.radio-group .checkbox-group {
+.radio-group,
+.checkbox-group {
     display: flex;
     flex-wrap: wrap;
     gap: 10px 16px;
+}
+
+.choice-fieldset,
+.position-fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    flex: 1;
+}
+
+.choice-fieldset legend,
+.position-fieldset legend {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    padding: 0;
 }
 
 .radio-group label {
