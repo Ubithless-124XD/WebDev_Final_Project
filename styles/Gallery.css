@@ -307,20 +307,6 @@ main {
     right: max(10px, 2vw);
 }
 
-.carousel-status {
-    position: absolute;
-    right: 0;
-    bottom: 7%;
-    left: 0;
-    z-index: 7;
-    margin: 0;
-    color: rgba(255, 255, 255, 0.7);
-    font: 0.75rem/1.4 monospace;
-    letter-spacing: 0.12em;
-    text-align: center;
-    text-transform: uppercase;
-}
-
 .service-note {
     width: min(760px, calc(100% - 40px));
     margin: 8px auto 64px;
@@ -515,10 +501,6 @@ footer p {
 
     .carousel-control.next {
         right: calc(50% - 66px);
-    }
-
-    .carousel-status {
-        bottom: 13%;
     }
 
     .service-dialog[open] {
