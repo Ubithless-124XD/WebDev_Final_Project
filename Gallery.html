@@ -1,128 +1,215 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-     <link rel="icon" type="image/x-icon" href="Assets/JaroAnimationStudio.jpg">
-
+    <link rel="icon" type="image/x-icon" href="Assets/JaroAnimationStudio.jpg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
-
-    <title> Jaro Animation Studio </title>
-    
+    <title>Gallery | Jaro Animation Studio</title>
     <link rel="stylesheet" href="styles/Gallery.css">
-
-
+    <script src="scripts/gallery-carousel.js" defer></script>
+    <script src="scripts/community-canvas.js" defer></script>
 </head>
 <body>
-   <audio id="A" autoplay unmuted loop controls>
-  <source src="Assets/Aaa.mp3" type="audio/mpeg">
-</audio>
+    <audio id="A" autoplay loop preload="auto">
+        <source src="Assets/Aaa.mp3" type="audio/mpeg">
+    </audio>
 
-<video autoplay loop muted playsinline class="bg-video">
-    <source src="Assets/pracAnimation2.0.mp4" type="video/mp4">
-  </video>
+    <button class="music-toggle" type="button" aria-controls="A" aria-pressed="false" aria-label="Mute music">
+        <svg class="music-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
+            <path class="sound-wave" d="M16 8.5c1.3 1.2 1.3 5.8 0 7M18.5 6c3.2 3.1 3.2 8.9 0 12"></path>
+            <path class="mute-line" d="m16 9 5 6M21 9l-5 6"></path>
+        </svg>
+        <span class="music-toggle-label">Mute music</span>
+    </button>
 
-  <div class="video-overlay"></div>
+    <video autoplay loop muted playsinline class="bg-video" aria-hidden="true">
+        <source src="Assets/pracAnimation2.0.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
 
-    
-     <header>
-        <nav>
+    <header>
+        <nav aria-label="Primary navigation">
             <ul class="nav-side">
                 <li><a href="AboutUs.html">About Us</a></li>
                 <li><a href="ProductsandServices.html">Services</a></li>
             </ul>
-                <a href="JaroAnimationStudio.html">
-                    <img src="Assets/JaroAnimationStudio.jpg" alt="logo" id="logo"/>
-                </a>
+            <a href="JaroAnimationStudio.html" aria-label="Jaro Animation Studio home">
+                <img src="Assets/JaroAnimationStudio.jpg" alt="" id="logo">
+            </a>
             <ul class="nav-side">
-                <li><a href="Gallery.html">Gallery</a></li>
+                <li><a href="Gallery.html" aria-current="page">Gallery</a></li>
                 <li><a href="ContactUs.html">Contact Us</a></li>
             </ul>
         </nav>
     </header>
 
-       <div class="note">
-          <p> ARTWORKS, ANIMATIONS, WORKSHOPS</p>
+    <main>
+        <section class="services-showcase gallery-showcase" aria-labelledby="gallery-title">
+            <div class="showcase-heading">
+                <p class="eyebrow">The studio collection</p>
+                <h1 id="gallery-title">Artworks, Animations, Workshops</h1>
+                <p>Select a side frame to rotate it to the center. Select the featured frame to read its story.</p>
+            </div>
+
+            <div class="museum-stage" aria-roledescription="carousel" aria-label="Studio artwork gallery">
+                <div class="carousel-track">
+                    <button class="service-frame" type="button" data-title="Halloween Fright Chibi Version" data-category="2D Art · Pixel Style" data-artist="Jules Christian G. Tanagon" data-description="Happy Halloween! A playful chibi character piece that turns the season's familiar frights into a bright, expressive character moment.">
+                        <span class="frame-art"><img src="Assets/Halloween.jfif" alt="Halloween chibi character artwork"></span>
+                        <span class="frame-title"><strong>Halloween Fright Chibi Version</strong><small>2D Art · Pixel Style</small></span>
+                    </button>
+
+                    <button class="service-frame" type="button" data-title="See You in My Dreams" data-category="2D Art · Digital Illustration" data-artist="Jules Christian G. Tanagon" data-description="Even if we go our separate ways, our bond remains unbroken. I'll always be there for you—just meet me in your dreams.">
+                        <span class="frame-art"><img src="Assets/Sleep.jfif" alt="Dreamlike character illustration"></span>
+                        <span class="frame-title"><strong>See You in My Dreams</strong><small>2D Art · Digital Illustration</small></span>
+                    </button>
+
+                    <button class="service-frame" type="button" data-title="Aisha" data-category="2D Art · Character Illustration" data-artist="Yhobilee Ohara G. Tanagon" data-description="My beloved. A character-focused portrait balancing a strong silhouette with a warm, intimate mood.">
+                        <span class="frame-art"><img src="Assets/Western.jpg" alt="Aisha character illustration"></span>
+                        <span class="frame-title"><strong>Aisha</strong><small>2D Art · Character Illustration</small></span>
+                    </button>
+
+                    <button class="service-frame" type="button" data-title="Run Rabbit" data-category="Animation · Character Motion" data-artist="Jules Christian G. Tanagon" data-description="Let the rabbit hunt begin. A compact character animation study focused on readable movement, energy, and timing.">
+                        <span class="frame-art"><video autoplay loop muted playsinline aria-label="Run Rabbit animation preview"><source src="Assets/Run.mp4" type="video/mp4"></video></span>
+                        <span class="frame-title"><strong>Run Rabbit</strong><small>Animation · Character Motion</small></span>
+                    </button>
+
+                    <button class="service-frame" type="button" data-title="Training & Workshop" data-category="Workshop · Studio Practice" data-artist="Mualave Studios" data-description="Local structured courses and masterclasses designed to train upcoming digital artists in professional studio pipelines.">
+                        <span class="frame-art"><img src="Assets/Workshop.jpg" alt="Artists participating in a studio workshop"></span>
+                        <span class="frame-title"><strong>Training &amp; Workshop</strong><small>Workshop · Studio Practice</small></span>
+                    </button>
+
+                    <button class="service-frame" type="button" data-title="Avoidant" data-category="Animation · Visual Narrative" data-artist="Jules Christian G. Tanagon" data-description="And you never wanted my love anyway—a detrimental game you play. I won't wait here forever. An emotional animation study in distance and release.">
+                        <span class="frame-art"><video autoplay loop muted playsinline aria-label="Avoidant animation preview"><source src="Assets/pracAnimation2.0.mp4" type="video/mp4"></video></span>
+                        <span class="frame-title"><strong>Avoidant</strong><small>Animation · Visual Narrative</small></span>
+                    </button>
+
+                    <button class="service-frame" type="button" data-title="December 3rd" data-category="2D Art · Song-Inspired Illustration" data-artist="Jules Christian G. Tanagon" data-description="A reflective digital illustration inspired by the song Heather, translating its wistful atmosphere into a quiet visual moment.">
+                        <span class="frame-art"><img src="Assets/Heather.jfif" alt="December 3rd song-inspired illustration"></span>
+                        <span class="frame-title"><strong>December 3rd</strong><small>2D Art · Song-Inspired Illustration</small></span>
+                    </button>
+
+                    <button class="service-frame" type="button" data-title="Love" data-category="2D Art · Personal Illustration" data-artist="Jules Christian G. Tanagon" data-description="To love is to love yourself. A warm visual meditation on self-acceptance and care.">
+                        <span class="frame-art"><img src="Assets/Love.jfif" alt="Love personal illustration"></span>
+                        <span class="frame-title"><strong>Love</strong><small>2D Art · Personal Illustration</small></span>
+                    </button>
+
+                    <button class="service-frame" type="button" data-title="Begged" data-category="2D Art · Expressive Illustration" data-artist="Jules Christian G. Tanagon" data-description="To get it, I begged. An expressive character piece built around urgency, vulnerability, and emotional tension.">
+                        <span class="frame-art"><img src="Assets/Begged.jfif" alt="Begged expressive character illustration"></span>
+                        <span class="frame-title"><strong>Begged</strong><small>2D Art · Expressive Illustration</small></span>
+                    </button>
+                </div>
+
+                <button class="carousel-control previous" type="button" aria-label="Show previous artwork"><span aria-hidden="true">&#8592;</span></button>
+                <button class="carousel-control next" type="button" aria-label="Show next artwork"><span aria-hidden="true">&#8594;</span></button>
+                <p class="carousel-status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="community-gallery" aria-labelledby="community-title">
+            <div class="community-heading">
+                <p class="eyebrow">Made by visitors</p>
+                <h2 id="community-title">Community Canvas</h2>
+                <p>Leave your mark in our digital studio. Open the canvas, create an artwork, and add it to this browser’s community exhibition.</p>
+            </div>
+
+            <div class="community-grid">
+                <button class="add-art-card" type="button" aria-expanded="false" aria-controls="drawing-studio">
+                    <span class="add-art-mark" aria-hidden="true">+</span>
+                    <strong>Add your art here</strong>
+                    <span>Open the drawing canvas</span>
+                </button>
+
+                <article class="community-card placeholder-art">
+                    <img src="Assets/conceptArt1.jpg" alt="Fantasy environment concept artwork">
+                    <div>
+                        <span>Community inspiration</span>
+                        <h3>Beyond the Garden</h3>
+                        <p>By Studio Visitor</p>
+                    </div>
+                </article>
+
+                <article class="community-card placeholder-art">
+                    <img src="Assets/Sketches.jpg" alt="Collection of character sketches">
+                    <div>
+                        <span>Community inspiration</span>
+                        <h3>Pages of Possibility</h3>
+                        <p>By Studio Visitor</p>
+                    </div>
+                </article>
+
+                <article class="community-card placeholder-art">
+                    <img src="Assets/Collab2.png" alt="Colorful collaborative digital artwork">
+                    <div>
+                        <span>Community inspiration</span>
+                        <h3>Made Together</h3>
+                        <p>By Studio Visitor</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="saved-artworks" aria-live="polite"></div>
+
+            <div class="drawing-studio" id="drawing-studio" hidden>
+                <div class="studio-intro">
+                    <div>
+                        <p class="eyebrow">Your turn</p>
+                        <h3>Draw something worth framing</h3>
+                    </div>
+                    <button class="close-studio" type="button" aria-label="Close drawing canvas">&#215;</button>
+                </div>
+
+                <div class="canvas-shell">
+                    <canvas id="community-canvas" width="900" height="540" aria-label="Drawing canvas. Use a mouse, touch, or stylus to draw.">
+                        Your browser does not support the drawing canvas.
+                    </canvas>
+                </div>
+
+                <div class="drawing-toolbar" aria-label="Drawing tools">
+                    <label class="tool-field">
+                        <span>Ink color</span>
+                        <input id="brush-color" type="color" value="#17120d">
+                    </label>
+                    <label class="tool-field brush-size">
+                        <span>Brush size</span>
+                        <input id="brush-size" type="range" min="2" max="32" value="6">
+                    </label>
+                    <button id="undo-drawing" class="tool-button" type="button">Undo</button>
+                    <button id="clear-drawing" class="tool-button" type="button">Clear</button>
+                </div>
+
+                <form class="artwork-details">
+                    <label>
+                        <span>Artwork title</span>
+                        <input id="artwork-title" name="title" type="text" maxlength="60" placeholder="Untitled masterpiece" required>
+                    </label>
+                    <label>
+                        <span>Artist name <small>(optional)</small></span>
+                        <input id="artist-name" name="artist" type="text" maxlength="40" placeholder="Anonymous artist">
+                    </label>
+                    <button class="finish-artwork" type="submit">Finish &amp; add to exhibition</button>
+                </form>
+                <p class="canvas-note">Your drawing is stored only in this browser and is not uploaded or shared with other visitors.</p>
+                <p class="canvas-status" aria-live="polite"></p>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="service-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-art"></div>
+        <div class="dialog-copy">
+            <p class="eyebrow dialog-category"></p>
+            <h2 id="dialog-title"></h2>
+            <p class="dialog-artist"></p>
+            <p class="dialog-description"></p>
         </div>
-
-      <div id="Services">
-
-     <div class="type">
-       <img src="Assets/Halloween.jfif">
-       <h2> Halloween Fright Chibi version </h2>
-       <q>Illustrated by: Jules Christian G. Tanagon</q>
-       <p> Happy Halloween! </p>
-     </div>
-    
-     <div class="type">
-       <img src="Assets/Sleep.jfif"> 
-       <h2> See you In My Dreams </h2>
-       <q> Illustrated by: Jules Christian G. Tanagon</q>
-       <p> Even if we go our separate ways, our bond remains unbroken I'll always be there for you just meet me in your Dreams </p>
-     </div>
-      
-     <div class="type">
-       <img src="Assets/Western.jpg">
-       <h2> AISHA</h2>
-       <q>Illustrated by: Yhobilee Ohara G. Tanagon</q>
-       <p>My Beloved</p>
-     </div>
-
-        <div class="type">
-          <video autoplay loop muted playsinline class="video">
-         <source src="Assets/Run.mp4" type="video/mp4">
-          </video>
-         <h2>Run Rabbit</h2>
-         <q> Animated by: Jules Christian G. Tanagon </q>
-         <p> Let the rabbit Hunt Begin</p>
-       </div>
-
-     
-       <div class="type">
-         <img src="Assets/Workshop.jpg">
-         <h2> Trainings and Workshop</h2>
-         <q> By: Mualave Studios</q>
-         <p> Local structured courses and masterclasses designed to train upcoming digital artists in professional studio pipelines.</p>
-        </div>
-
-       <div class="type">
-        <video autoplay loop muted playsinline class="video">
-          <source src="Assets/pracAnimation2.0.mp4">
-        </video> 
-        <h2> AVOIDANT </h2>
-        <q> Animated by: Jules Christian G. Tanagon</q>
-        <p> And you never wanted my love anyway, a detrimental game you  play, I won't wait here forever</p>
-       </div> 
-
-       <div class="type"> 
-        <img src="Assets/Heather.jfif">
-        <h2> December 3rd </h2>
-        <q> Illustrated by: Jules Christian G. Tanagon</q>
-        <p> Inspired by the song "Heather" </p>
-       </div>
-
-       <div class="type">
-        <img src="Assets/Love.jfif">
-        <h2> love </h2>
-        <q> Illustrated by: Jules Christian G. Tanagon </q>
-        <p> To love is to love yourself</p>
-       </div>
-
-       <div class="type">
-        <img src="Assets/Begged.jfif">
-        <h2> Begged </h2>
-        <q> Illustrated by: Jules Christian G. Tanagon </q>
-        <p> To get it.. I Begged </p>
-
-       </div>
-    </div>
-  </div>
-  
-
-
-    <div class="content-overlay"></div>
+        <button class="dialog-close" type="button" aria-label="Close artwork details">&#215;</button>
+    </dialog>
 
     <footer>
-      <p>&copy; 2026 Jaro Animation Studio | All Rights Reserved</p>
+        <p>&copy; 2026 Jaro Animation Studio | All Rights Reserved</p>
     </footer>
-  </div>
+
+    <script src="scripts/music-control.js"></script>
 </body>
+</html>
