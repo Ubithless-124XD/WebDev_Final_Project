@@ -27,6 +27,7 @@ html {
 
 body {
     margin: 0;
+    overflow-x: hidden;
 }
 
 #logo {
@@ -78,6 +79,94 @@ nav {
     text-underline-offset: 7px;
 }
 
+#Services {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(20px, 3vw, 40px);
+    margin-top: 180px;
+    margin-right: auto;
+    margin-left: auto;
+    z-index: 1;
+    max-width: 1400px;
+    padding: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.type {
+    text-align: center;
+    background-color: rgba(180, 204, 255, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    width: min(100%, 400px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.type img,
+.type video {
+    height: clamp(200px, 40vw, 350px);
+    width: 100%;
+    object-fit: cover;
+    margin-bottom: clamp(20px, 4vw, 50px);
+    display: block;
+    overflow: hidden;
+}
+
+.type h2 {
+    color: rgb(0, 56, 3);
+    margin: 15px 0 8px 0;
+    font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+    font-weight: 600;
+}
+
+.type p {
+    color: white;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-family: Tahoma, sans-serif;
+    line-height: 1.45;
+}
+
+.note {
+    padding-inline: 16px;
+    box-sizing: border-box;
+}
+
+.note p {
+    background-color: rgba(6, 77, 30, 0.5);
+    font-size: clamp(1rem, 2.4vw, 1.875rem);
+    font-family: Impact, Haettenschweiler, sans-serif;
+    color: white;
+    padding: 14px 18px;
+    margin: 40px auto 50px;
+    max-width: 900px;
+    border-radius: 20px;
+    display: block;
+    text-align: center;
+    border: 5px solid black;
+    box-sizing: border-box;
+    line-height: 1.35;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    #Services {
+        margin-top: 140px;
+        padding: 16px;
+        gap: 24px;
+    }
+
+    .type {
+        width: min(100%, 340px);
+    }
+}
+
+/* Phone + small tablet */
 @media (max-width: 800px) {
     nav {
         position: absolute;
@@ -98,71 +187,57 @@ nav {
         font-size: 0.62rem;
         letter-spacing: 0;
     }
+
+    #Services {
+        margin-top: 110px;
+        padding: 12px;
+        gap: 20px;
+    }
+
+    .type {
+        width: 100%;
+        max-width: 520px;
+    }
+
+    .note p {
+        margin: 28px auto 36px;
+        border-width: 3px;
+        border-radius: 14px;
+    }
 }
 
-#Services {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 40px;
-    margin-top: 180px;
-    margin-right: auto;
-    margin-left: auto;
-    z-index: 1;
-    max-width: 1400px;
-    padding: 20px;
-    flex-wrap: wrap;
-    position: relative;
-}
+/* Narrow phones */
+@media (max-width: 480px) {
+    .nav-side a {
+        font-size: 0.55rem;
+        padding: 8px 3px;
+    }
 
-.type {
-    text-align: center;
-    background-color: rgba(180, 204, 255, 0.3);
-    border-radius: 16px;
-    padding: 20px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    width: 400px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    flex-direction: column;
-    box-sizing: border-box;
-}
+    #logo {
+        width: 52px;
+        height: 52px;
+    }
 
-.type img,
-.type video {
-    height: 350px;
-    width: 100%;
-    object-fit: cover;
-    margin-bottom: 50px;
-    display: block;
-    overflow: hidden;
-}
+    #Services {
+        margin-top: 96px;
+        padding: 10px;
+    }
 
-.type h2 {
-    color: rgb(0, 56, 3);
-    margin: 15px 0 8px 0;
-    font-size: 30px;
-    font-weight: 600;
-}
+    .type {
+        padding: 14px;
+        border-radius: 12px;
+    }
 
-.type p {
-    color: white;
-    font-size: 24px;
-    font-family: Tahoma;
-}
+    .type img,
+    .type video {
+        margin-bottom: 16px;
+        border-radius: 8px;
+    }
 
-.note p {
-    background-color: rgba(6, 77, 30, 0.5);
-    font-size: 30px;
-    font-family: Impact;
-    color: white;
-    padding: 10px 10px;
-    margin: 70px;
-    margin-top: 50px;
-    border-radius: 20px;
-    display: block;
-    text-align: center;
-    border: 5px solid black;
+    .note p {
+        padding: 12px;
+        font-size: 1rem;
+    }
 }
 
 footer {

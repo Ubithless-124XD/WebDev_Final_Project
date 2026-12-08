@@ -975,6 +975,27 @@ footer p {
     color: #f0d89c;
 }
 
+@media (max-width: 480px) {
+    .nav-side a {
+        font-size: 0.55rem;
+        padding: 8px 3px;
+    }
+
+    #logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .showcase-heading h1 {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+    }
+
+    .gallery-showcase .museum-stage {
+        height: 480px;
+        min-height: 480px;
+    }
+}
+
 @media (max-width: 600px) {
     .music-toggle {
         right: 14px;
