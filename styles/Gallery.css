@@ -406,12 +406,13 @@ main {
 
 footer {
     position: relative;
-    z-index: 1;
-    padding: 22px;
-    color: #fff;
-    background: rgba(0, 56, 5, 0.78);
-    font: 0.9rem/1.4 monospace;
+    z-index: 2;
+    padding: 22px 16px;
+    background: #080a09;
+    border-top: 1px solid #ffffff14;
     text-align: center;
+    font: 12px/1.7 monospace;
+    color: #c2c5b6;
 }
 
 footer p {
