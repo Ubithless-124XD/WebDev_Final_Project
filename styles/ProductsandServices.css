@@ -2,23 +2,23 @@ html {
     scroll-behavior: smooth;
 }
 
-.bg-video{
-position:fixed;
-top: 0;
-left: 0;
-min-width: 100%;
-min-height: 100%;
-width: auto;
-height: auto;
-z-index: -1;
-object-fit: cover;
-filter:brightness(25%);
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -1;
+    object-fit: cover;
+    filter: brightness(25%);
 }
 
-.video-overlay{
-    position:fixed;
-    top:0;
-    left:0;
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.2);
@@ -27,54 +27,63 @@ filter:brightness(25%);
 
 body {
     margin: 0;
+    overflow-x: hidden;
 }
-    
+
 #logo {
-    height: 90px;
-    width: 90px;
+    display: block;
+    width: 82px;
+    height: 82px;
+    border: 2px solid rgba(217, 182, 111, 0.65);
     border-radius: 50%;
     object-fit: cover;
-    display: block;
 }
 
 nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(to bottom, rgba(19, 18, 18, 0.914) 0%, rgba(246, 240, 240, 0) 100%);
-    width: 100%;
-    font-weight: bold;
-    z-index: 10;
-    padding: 10px 20px;
-    box-sizing: border-box;
     position: fixed;
     top: 0;
-    
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px clamp(20px, 5vw, 72px);
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(10, 10, 9, 0.96), rgba(10, 10, 9, 0));
 }
 
 .nav-side {
     display: flex;
+    gap: clamp(18px, 5vw, 76px);
+    margin: 0;
+    padding: 0;
     list-style: none;
 }
 
 .nav-side a {
-    color: white;
-    text-align: center;
-    padding: 30px 90px;
+    display: block;
+    padding: 14px 10px;
+    color: #fff;
+    font: 700 0.82rem/1.2 monospace;
+    letter-spacing: 0.08em;
     text-decoration: none;
-    font-family: monospace;
+    text-transform: uppercase;
 }
 
-.nav-side a:hover {
-  background: rgba(238, 237, 237, 0.286);
-  border-radius: 20%;
+.nav-side a:hover,
+.nav-side a:focus-visible,
+.nav-side a[aria-current="page"] {
+    color: #f7e4ad;
+    text-decoration: underline;
+    text-decoration-color: #d9b66f;
+    text-underline-offset: 7px;
 }
 
-#Services{
+#Services {
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    gap: 40px;
+    gap: clamp(20px, 3vw, 40px);
     margin-top: 180px;
     margin-right: auto;
     margin-left: auto;
@@ -83,93 +92,166 @@ nav {
     padding: 20px;
     flex-wrap: wrap;
     position: relative;
+    box-sizing: border-box;
 }
 
-.type{
+.type {
     text-align: center;
     background-color: rgba(180, 204, 255, 0.3);
     border-radius: 16px;
     padding: 20px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-    width: 400px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    width: min(100%, 400px);
     backdrop-filter: blur(10px);
-    border: 1px solid rgb(0, 0, 0, o.1);
+    border: 1px solid rgba(0, 0, 0, 0.1);
     flex-direction: column;
     box-sizing: border-box;
-    
 }
 
-.type img, .type video{
-     height: 350px;
+.type img,
+.type video {
+    height: clamp(200px, 40vw, 350px);
     width: 100%;
     object-fit: cover;
-    margin-bottom: 50px auto;
+    margin-bottom: clamp(20px, 4vw, 50px);
     display: block;
     overflow: hidden;
-   
 }
 
-.type h2{
-    color:rgb(0, 56, 3);
+.type h2 {
+    color: rgb(0, 56, 3);
     margin: 15px 0 8px 0;
-    font-size: 30px;
+    font-size: clamp(1.25rem, 2.5vw, 1.875rem);
     font-weight: 600;
 }
 
-.type p{
-    color:white;
-    font-size: 24px;
-    font-family: Tahoma;
-}
-.note p{
-    background-color:rgb(6, 77, 30, 0.5);
-    font-size: 30px;
-    font-family: Impact;
+.type p {
     color: white;
-    padding: 10px 10px;
-    margin: 70px;
-    margin-top: 50px;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-family: Tahoma, sans-serif;
+    line-height: 1.45;
+}
+
+.note {
+    padding-inline: 16px;
+    box-sizing: border-box;
+}
+
+.note p {
+    background-color: rgba(6, 77, 30, 0.5);
+    font-size: clamp(1rem, 2.4vw, 1.875rem);
+    font-family: Impact, Haettenschweiler, sans-serif;
+    color: white;
+    padding: 14px 18px;
+    margin: 40px auto 50px;
+    max-width: 900px;
     border-radius: 20px;
     display: block;
     text-align: center;
     border: 5px solid black;
+    box-sizing: border-box;
+    line-height: 1.35;
 }
 
+/* Tablet */
+@media (max-width: 1024px) {
+    #Services {
+        margin-top: 140px;
+        padding: 16px;
+        gap: 24px;
+    }
 
+    .type {
+        width: min(100%, 340px);
+    }
+}
 
+/* Phone + small tablet */
+@media (max-width: 800px) {
+    nav {
+        position: absolute;
+        padding: 10px 12px;
+    }
 
+    #logo {
+        width: 62px;
+        height: 62px;
+    }
 
+    .nav-side {
+        gap: 3px;
+    }
 
+    .nav-side a {
+        padding: 10px 5px;
+        font-size: 0.62rem;
+        letter-spacing: 0;
+    }
 
+    #Services {
+        margin-top: 110px;
+        padding: 12px;
+        gap: 20px;
+    }
 
+    .type {
+        width: 100%;
+        max-width: 520px;
+    }
 
+    .note p {
+        margin: 28px auto 36px;
+        border-width: 3px;
+        border-radius: 14px;
+    }
+}
 
+/* Narrow phones */
+@media (max-width: 480px) {
+    .nav-side a {
+        font-size: 0.55rem;
+        padding: 8px 3px;
+    }
 
+    #logo {
+        width: 52px;
+        height: 52px;
+    }
 
+    #Services {
+        margin-top: 96px;
+        padding: 10px;
+    }
 
+    .type {
+        padding: 14px;
+        border-radius: 12px;
+    }
 
-.content-overlay {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: #ffffff;
-    text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
-    padding-top: 40px;
+    .type img,
+    .type video {
+        margin-bottom: 16px;
+        border-radius: 8px;
+    }
+
+    .note p {
+        padding: 12px;
+        font-size: 1rem;
+    }
 }
 
 footer {
-    background-color: rgba(0, 56, 5, 0.781);
-    text-align: center;
-    padding: 20px;
+    position: relative;
+    z-index: 2;
+    padding: 22px 16px;
     margin-top: auto;
-    font-family: monospace;
-    font-size: 20px;
+    background: #080a09;
+    border-top: 1px solid #ffffff14;
+    text-align: center;
+    font: 12px/1.7 monospace;
+    color: #c2c5b6;
 }
 
 footer p {
     margin: 0;
-    color: white;
 }

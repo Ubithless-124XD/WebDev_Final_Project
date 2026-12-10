@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+  <symbol id="flower" viewBox="0 0 32 48">
+    <path fill="#465d3e" d="M15 18h3v25h-3zM5 28h6v3h5v7h-5v-4H5z"/>
+    <path fill="#7d9155" d="M18 32h4v-5h7v6h-4v4h-7z"/>
+    <path fill="#b89b69" d="M11 4h9v7h7v9h-8v7h-9v-7H3v-9h8z"/>
+    <path fill="#e1c78d" d="M12 2h7v9h-7zM1 12h10v7H1zm20 0h8v7h-8zm-9 9h7v7h-7z"/>
+    <path fill="#71513a" d="M11 11h10v10H11z"/><path fill="#d1a753" d="M13 13h6v6h-6z"/>
+    <path fill="#f0d9a3" d="M12 3h3v5h-3zM2 12h5v3H2z"/>
+  </symbol>
+  <symbol id="brush" viewBox="0 0 32 48">
+    <path fill="#79513d" d="M14 25h5v19h-1v4h-3v-4h-1z"/>
+    <path fill="#bd8b5f" d="M15 27h2v17h-2z"/>
+    <path fill="#6e7d7c" d="M12 18h9v11h-9z"/><path fill="#abb6a7" d="M14 18h3v10h-3z"/>
+    <path fill="#4e5761" d="M11 8h3V3h4V0h2v7h2v11H11z"/>
+    <path fill="#8c6d98" d="M11 11h11v8H11z"/><path fill="#c29bb3" d="M12 10h3v6h-3z"/>
+  </symbol>
+  <symbol id="leaf" viewBox="0 0 32 48">
+    <path fill="#655f39" d="M22 2h6v15h-4v9h-5v7h-8v-4H7V17h4V9h6V5h5z"/>
+    <path fill="#a39756" d="M23 5h3v11h-4v8h-5v6h-6v-7h4v-8h4V9h4z"/>
+    <path fill="#b6a26a" d="M15 24h3v8h-3v7h-3v6H9v-7h3v-7h3z"/>
+  </symbol>
+</svg>

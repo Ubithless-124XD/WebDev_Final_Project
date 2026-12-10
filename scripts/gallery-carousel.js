@@ -2,7 +2,6 @@ const galleryStage = document.querySelector(".museum-stage");
 const galleryFrames = Array.from(document.querySelectorAll(".service-frame"));
 const galleryPrevious = document.querySelector(".carousel-control.previous");
 const galleryNext = document.querySelector(".carousel-control.next");
-const galleryStatus = document.querySelector(".carousel-status");
 const galleryDialog = document.querySelector(".service-dialog");
 const galleryDialogTitle = document.querySelector("#dialog-title");
 const galleryDialogCategory = document.querySelector(".dialog-category");
@@ -43,7 +42,6 @@ if (galleryStage && galleryFrames.length && galleryDialog) {
             frame.setAttribute("aria-hidden", String(!isActive && !isSide));
         });
 
-        galleryStatus.textContent = `${activeIndex + 1} of ${galleryFrames.length} — ${galleryFrames[activeIndex].dataset.title}`;
         if (focus) galleryFrames[activeIndex].focus({ preventScroll: true });
     };
 

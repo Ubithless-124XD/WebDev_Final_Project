@@ -307,20 +307,6 @@ main {
     right: max(10px, 2vw);
 }
 
-.carousel-status {
-    position: absolute;
-    right: 0;
-    bottom: 7%;
-    left: 0;
-    z-index: 7;
-    margin: 0;
-    color: rgba(255, 255, 255, 0.7);
-    font: 0.75rem/1.4 monospace;
-    letter-spacing: 0.12em;
-    text-align: center;
-    text-transform: uppercase;
-}
-
 .service-note {
     width: min(760px, calc(100% - 40px));
     margin: 8px auto 64px;
@@ -420,12 +406,13 @@ main {
 
 footer {
     position: relative;
-    z-index: 1;
-    padding: 22px;
-    color: #fff;
-    background: rgba(0, 56, 5, 0.78);
-    font: 0.9rem/1.4 monospace;
+    z-index: 2;
+    padding: 22px 16px;
+    background: #080a09;
+    border-top: 1px solid #ffffff14;
     text-align: center;
+    font: 12px/1.7 monospace;
+    color: #c2c5b6;
 }
 
 footer p {
@@ -515,10 +502,6 @@ footer p {
 
     .carousel-control.next {
         right: calc(50% - 66px);
-    }
-
-    .carousel-status {
-        bottom: 13%;
     }
 
     .service-dialog[open] {
@@ -990,6 +973,27 @@ footer p {
 .canvas-status {
     min-height: 1.5em;
     color: #f0d89c;
+}
+
+@media (max-width: 480px) {
+    .nav-side a {
+        font-size: 0.55rem;
+        padding: 8px 3px;
+    }
+
+    #logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .showcase-heading h1 {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+    }
+
+    .gallery-showcase .museum-stage {
+        height: 480px;
+        min-height: 480px;
+    }
 }
 
 @media (max-width: 600px) {
