@@ -30,10 +30,27 @@ body {
     margin: 0;
     overflow-x: hidden;
     font-family: 'Trebuchet MS', sans-serif;
+    background: #090b0a;
+}
+
+.bg-video {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(18%) saturate(70%);
+}
+
+.video-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     background:
-    radial-gradient(circle at 50% 100%, rgba(80, 18, 24, 0.38), transparent 60%),
-    radial-gradient(circle at 75% 15%, rgba(235, 218, 155, 0.14), transparent 45%),
-    linear-gradient(180deg, #090a09 0%, #121411 45%, #09090a 100%);
+        radial-gradient(circle at 50% 18%, rgba(102, 83, 51, 0.2), transparent 38%),
+        linear-gradient(180deg, rgba(5, 8, 7, 0.25), rgba(5, 8, 7, 0.88));
+    pointer-events: none;
 }
 .falling-leaves {
     position: fixed;
