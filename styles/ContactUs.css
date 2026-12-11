@@ -1134,6 +1134,44 @@ footer p {
 
 }
 
+@media (max-width: 800px) {
+  nav {
+    gap: 2px;
+    min-height: 64px;
+    padding: 8px 10px;
+    background: linear-gradient(180deg, rgba(10, 10, 9, 0.96), rgba(10, 10, 9, 0.72));
+  }
+
+  #logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .nav-side {
+    flex: 1 1 0;
+    flex-direction: row;
+    justify-content: space-evenly;
+    min-width: 0;
+    gap: 0;
+  }
+
+  .nav-side a {
+    padding: 8px 3px;
+    font: 700 0.58rem/1.2 monospace;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .nav-side a:hover,
+  .nav-side a:focus-visible,
+  .nav-side a[aria-current="page"] {
+    color: #f7e4ad;
+    text-decoration: underline;
+    text-decoration-color: #d9b66f;
+    text-underline-offset: 5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -1197,6 +1197,36 @@ body {
   }
 }
 @media (max-width: 800px) {
+  nav {
+    top: 0;
+    padding: 8px 10px;
+    gap: 2px;
+    background: linear-gradient(180deg, rgba(10, 10, 9, 0.96), rgba(10, 10, 9, 0.72));
+  }
+  #logo {
+    width: 52px;
+    height: 52px;
+  }
+  .nav-side {
+    flex: 1 1 0;
+    justify-content: space-evenly;
+    min-width: 0;
+    gap: 0;
+  }
+  .nav-side a {
+    padding: 8px 3px;
+    font-size: 0.58rem;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .nav-side a:hover,
+  .nav-side a:focus-visible,
+  .nav-side a[aria-current="page"] {
+    color: #f7e4ad;
+    text-decoration: underline;
+    text-decoration-color: #d9b66f;
+    text-underline-offset: 5px;
+  }
   .surface {
     min-height: 400px;
   }
@@ -1230,10 +1260,10 @@ body {
   .chapter,
   .chapter.reverse {
     width: 100%;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     margin: 36px 0 90px;
-    padding: 20px 5%;
-    gap: 30px;
+    padding: 20px 0;
+    gap: clamp(12px, 3vw, 24px);
     transform: none;
   }
   .chapter:nth-of-type(2),
@@ -1241,13 +1271,9 @@ body {
     margin-left: 0;
     transform: none;
   }
-  .reverse .chapter-copy,
-  .reverse .art-frame {
-    grid-column: auto;
-    grid-row: auto;
-  }
   .chapter-copy {
     max-width: 100%;
+    min-width: 0;
   }
   .chapter-copy p:not(.eyebrow) {
     max-width: 100%;
@@ -1298,14 +1324,6 @@ body {
 
 /* Narrow phones */
 @media (max-width: 480px) {
-  #logo {
-    width: 52px;
-    height: 52px;
-  }
-  .nav-side a {
-    font-size: 0.55rem;
-    padding: 8px 3px;
-  }
   .hero-copy {
     left: 8%;
     right: 8%;
@@ -1323,9 +1341,24 @@ body {
 
   .chapter,
   .chapter.reverse {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     transform: none;
     margin: 36px 0 90px;
+  }
+
+  .chapter-copy h2 {
+    font-size: clamp(17px, 5vw, 24px);
+    letter-spacing: -0.5px;
+  }
+
+  .chapter-copy p:not(.eyebrow) {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .chapter-link {
+    gap: 6px;
+    font-size: 11px;
   }
 
   .chapter:nth-of-type(2),
@@ -1334,7 +1367,7 @@ body {
   }
 
   .art-frame img {
-    height: 220px;
+    height: 170px;
   }
 
   .heart-content h2 {

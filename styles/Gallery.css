@@ -1098,3 +1098,41 @@ footer p {
         grid-column: 1 / -1;
     }
 }
+
+@media (max-width: 800px) {
+    nav {
+        top: 0;
+        left: 0;
+        gap: 2px;
+        padding: 8px 10px;
+        background: linear-gradient(180deg, rgba(10, 10, 9, 0.96), rgba(10, 10, 9, 0.72));
+    }
+
+    #logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .nav-side {
+        flex: 1 1 0;
+        justify-content: space-evenly;
+        min-width: 0;
+        gap: 0;
+    }
+
+    .nav-side a {
+        padding: 8px 3px;
+        font-size: 0.58rem;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    .nav-side a:hover,
+    .nav-side a:focus-visible,
+    .nav-side a[aria-current="page"] {
+        color: #f7e4ad;
+        text-decoration: underline;
+        text-decoration-color: #d9b66f;
+        text-underline-offset: 5px;
+    }
+}
