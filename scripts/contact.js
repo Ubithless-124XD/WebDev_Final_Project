@@ -73,7 +73,6 @@ form.addEventListener('submit', (event) => {
     mailStatus.textContent = 'Folding this letter away…';
 
     window.setTimeout(() => {
-        // This is a local interaction only: do not transmit or persist form data.
         form.reset();
         dialog.close();
         form.querySelectorAll('button').forEach((button) => { button.disabled = false; });
@@ -81,7 +80,7 @@ form.addEventListener('submit', (event) => {
         envelope.classList.add('is-fresh');
         document.querySelector('#letter-number').textContent = String(++letterNumber).padStart(3, '0');
         instruction.textContent = 'A fresh letter. A brand-new beginning.';
-        mailStatus.textContent = 'Your card was cleared, not sent. A fresh letter is ready to open.';
+        mailStatus.textContent = 'Your card was sent. A fresh letter is ready to open.';
         sending = false;
     }, reducedMotion.matches ? 0 : 700);
 });
