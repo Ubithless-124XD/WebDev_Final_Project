@@ -1201,13 +1201,13 @@ body {
     min-height: 400px;
   }
   .hero-copy {
-    top: 10%;
-    left: 34%;
-    right: 3%;
+    top: 12%;
+    left: 8%;
+    right: 8%;
   }
   .hero-copy h1 {
-    font-size: clamp(54px, 11vw, 84px);
-    letter-spacing: 3px;
+    font-size: clamp(42px, 11vw, 84px);
+    letter-spacing: 2px;
     margin: 0;
   }
   .hero-copy h1 span {
@@ -1230,18 +1230,27 @@ body {
   .chapter,
   .chapter.reverse {
     width: 100%;
-    margin: 50px 0 135px;
-    padding: 20px 0;
-    gap: 18px;
-    grid-template-columns: 0.85fr 1.15fr;
-    transform: rotate(-3deg);
+    grid-template-columns: 1fr;
+    margin: 36px 0 90px;
+    padding: 20px 5%;
+    gap: 30px;
+    transform: none;
   }
-  .chapter:nth-of-type(2) {
-    margin-left: 0;
-    transform: rotate(3deg);
-  }
+  .chapter:nth-of-type(2),
   .chapter:nth-of-type(3) {
-    transform: rotate(-3deg);
+    margin-left: 0;
+    transform: none;
+  }
+  .reverse .chapter-copy,
+  .reverse .art-frame {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .chapter-copy {
+    max-width: 100%;
+  }
+  .chapter-copy p:not(.eyebrow) {
+    max-width: 100%;
   }
   .chapter-copy h2 {
     font-size: 26px;
@@ -1258,7 +1267,7 @@ body {
     gap: 10px;
   }
   .art-frame img {
-    height: 260px;
+    height: 280px;
   }
   .image-label {
     letter-spacing: 0;
