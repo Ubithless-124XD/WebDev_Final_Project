@@ -74,6 +74,14 @@ nav {
     width: 100%;
     padding: 10px clamp(20px, 5vw, 72px);
     background: linear-gradient(180deg, rgba(10, 10, 9, 0.96), rgba(10, 10, 9, 0));
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0s;
+}
+nav.is-hidden {
+    opacity: 0;
+    transform: translateY(-16px);
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
 }
 #logo {
     display: block;

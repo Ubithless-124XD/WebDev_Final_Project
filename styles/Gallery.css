@@ -990,16 +990,12 @@ footer p {
         font-size: clamp(1.6rem, 7vw, 2.2rem);
     }
 
-    .gallery-showcase .museum-stage {
-        height: 480px;
-        min-height: 480px;
-    }
 }
 
 @media (max-width: 600px) {
     .music-toggle {
-        right: 14px;
-        bottom: 14px;
+        right: max(14px, env(safe-area-inset-right));
+        bottom: max(14px, env(safe-area-inset-bottom));
         padding: 11px;
     }
 
@@ -1020,8 +1016,8 @@ footer p {
     }
 
     .gallery-showcase .museum-stage {
-        height: 540px;
-        min-height: 540px;
+        height: clamp(440px, 135vw, 540px);
+        min-height: 440px;
     }
 
     .gallery-showcase .service-frame {
@@ -1061,6 +1057,30 @@ footer p {
 
     .finish-artwork {
         width: 100%;
+    }
+}
+
+/* Keep the artwork and controls in view on short landscape screens. */
+@media (max-height: 560px) and (orientation: landscape) {
+    main {
+        padding-top: 86px;
+    }
+
+    .gallery-showcase .museum-stage {
+        height: 410px;
+        min-height: 410px;
+    }
+
+    .gallery-showcase .service-frame {
+        top: 8%;
+    }
+
+    .gallery-showcase .frame-art {
+        height: min(48vh, 230px);
+    }
+
+    .gallery-showcase .carousel-control {
+        bottom: 2%;
     }
 }
 
