@@ -170,6 +170,20 @@ nav {
     transform-style: preserve-3d;
 }
 
+.museum-stage .continuous-light {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 1;
+    width: min(80%, 680px);
+    height: 100%;
+    transform: translateX(-50%);
+    background: url("../Assets/homepage/continuous-light.png") center / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+    opacity: 0.28;
+    pointer-events: none;
+}
+
 .service-frame {
     position: absolute;
     top: 20%;
