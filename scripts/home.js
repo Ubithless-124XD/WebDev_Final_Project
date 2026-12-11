@@ -61,3 +61,30 @@ document.querySelectorAll('.forest-scene img').forEach((image) => {
 });
 
 applyMotion();
+
+const navbar = document.querySelector('header nav');
+const heroSurface = document.querySelector('.surface');
+
+if (navbar && heroSurface) {
+  let navTicking = false;
+
+  const updateNavbarVisibility = () => {
+    const surfaceBottom = heroSurface.getBoundingClientRect().bottom;
+    const navHeight = navbar.offsetHeight || 100;
+    const pastHero = surfaceBottom <= navHeight;
+
+    navbar.classList.toggle('is-hidden', pastHero);
+    navbar.inert = pastHero;
+    navTicking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!navTicking) {
+      window.requestAnimationFrame(updateNavbarVisibility);
+      navTicking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', updateNavbarVisibility, { passive: true });
+  updateNavbarVisibility();
+}
