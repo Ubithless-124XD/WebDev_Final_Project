@@ -12,6 +12,7 @@ const galleryDialogClose = document.querySelector(".dialog-close");
 
 if (galleryStage && galleryFrames.length && galleryDialog) {
     const positionClasses = ["is-active", "is-right", "is-far-right", "is-far-left", "is-left"];
+    const itemType = galleryStage.dataset.itemType || "artwork";
     let activeIndex = 0;
 
     const signedDistance = (index) => {
@@ -35,8 +36,8 @@ if (galleryStage && galleryFrames.length && galleryDialog) {
             frame.classList.remove(...positionClasses);
             frame.classList.add(framePosition(distance));
             frame.setAttribute("aria-label", isActive
-                ? `${frame.dataset.title}. Featured artwork. Open details.`
-                : `${frame.dataset.title}. Bring this artwork to the front.`);
+                ? `${frame.dataset.title}. Featured ${itemType}. Open details.`
+                : `${frame.dataset.title}. Bring this ${itemType} to the front.`);
             frame.setAttribute("aria-current", isActive ? "true" : "false");
             frame.tabIndex = isActive || isSide ? 0 : -1;
             frame.setAttribute("aria-hidden", String(!isActive && !isSide));
@@ -61,7 +62,8 @@ if (galleryStage && galleryFrames.length && galleryDialog) {
 
         galleryDialogTitle.textContent = frame.dataset.title;
         galleryDialogCategory.textContent = frame.dataset.category;
-        galleryDialogArtist.textContent = `Created by ${frame.dataset.artist}`;
+        const attribution = itemType === "service" ? "Offered by" : "Created by";
+        galleryDialogArtist.textContent = `${attribution} ${frame.dataset.artist}`;
         galleryDialogDescription.textContent = frame.dataset.description;
         galleryDialogArt.replaceChildren(artwork);
         galleryDialog.showModal();
