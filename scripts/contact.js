@@ -17,8 +17,6 @@ openButton.addEventListener('click', () => {
     envelope.classList.remove('is-fresh');
     envelope.classList.add('is-open');
     placeholder.hidden = false;
-    // Move the actual letter into the top-layer dialog, keeping its draft and
-    // a placeholder in the envelope so opening never extends the page.
     dialog.append(letter);
     form.inert = false;
     openButton.setAttribute('aria-expanded', 'true');
