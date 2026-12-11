@@ -161,10 +161,14 @@ nav {
   transform: translateY(3px) rotate(5deg);
 }
 
-.main-header > p {
+.main-header > p:not(.mail-instruction) {
   color: #e5dccd;
   font: italic clamp(16px,2vw,20px) Georgia,serif;
   margin: 20px 0 0;
+}
+
+.main-header > .mail-instruction {
+  margin: 18px 0 0;
 }
 
 .content {
@@ -172,8 +176,9 @@ nav {
   z-index: 1;
   isolation: isolate;
   width: 100%;
+  overflow-x: clip;
   margin: 0 auto;
-  padding: 15px 0 0;
+  padding: 60px 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -208,8 +213,13 @@ nav {
 
 .envelope {
   position: relative;
-  padding: 92px 26px 50px;
-  margin-top: 30px;
+  --envelope-scale: 1.5;
+  --letter-width: 80%;
+  --letter-scale: 1;
+  width: 100%;
+  aspect-ratio: 1365 / 768;
+  padding: 72px 26px 0;
+  margin-top: 20px;
 }
 
 .envelope::after {
@@ -226,27 +236,24 @@ nav {
 
 .envelope-back {
   position: absolute;
-  inset: 115px 0 0;
-  background: radial-gradient(ellipse at 50% 8%, #baa57f 0%, #79664b 42%, #40352a 76%, #28211b 100%);
-  border: 1px solid #d5c09333;
-  border-radius: 6px;
-  box-shadow: 0 28px 70px #000b, inset 0 1px #fff1c226;
+  z-index: 1;
+  inset: 0;
+  background: url("../Assets/EnvelopeBack.png") center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 28px 70px #000b;
+  transform: scale(var(--envelope-scale));
+  transform-origin: center;
 }
 
 .envelope-back::before {
-  content: '';
-  position: absolute;
-  bottom: calc(100% - 1px);
-  width: 100%;
-  height: 150px;
-  background: radial-gradient(ellipse at 50% 0%, #d1bd94 0%, #806c50 48%, #332a21 100%);
-  clip-path: polygon(0 100%,48% 0,52% 0,100% 100%);
+  display: none;
 }
 
 .letter {
   position: relative;
   z-index: 2;
-  max-height: 240px;
+  max-height: 500px;
   overflow: hidden;
   padding: clamp(22px,3vw,36px);
   background: #faf5e9;
@@ -261,11 +268,17 @@ nav {
 }
 
 #envelope > .letter {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  width: var(--letter-width);
+  margin: 0;
   background-color: #b8a889;
   background-image: radial-gradient(ellipse at 50% 0%, #fff8e5 0%, #d8c9aa 42%, #9a896c 78%, #6b5d49 100%), radial-gradient(#5d4b2d24 .6px, transparent .6px);
   background-size: auto, 5px 5px;
   border-color: #f2dfb859;
   box-shadow: 0 -12px 35px #f4df9d1f, 0 14px 36px #0008;
+  transform: translateX(-50%) scale(var(--letter-scale)) rotate(-2deg);
 }
 
 .letter-meta {
@@ -306,36 +319,20 @@ nav {
 .envelope-front {
   position: absolute;
   z-index: 3;
-  inset: auto 0 0;
-  height: 260px;
-  background: radial-gradient(ellipse at 50% 0%, #cdb88f 0%, #806b4e 43%, #493b2d 72%, #2b231c 100%);
-  clip-path: polygon(0 0,50% 38%,100% 0,100% 100%,0 100%);
-  border-radius: 0 0 5px 5px;
+  inset: 0;
+  background: url("../Assets/EnvelopeFront.png") center / 100% 100% no-repeat;
+  border-radius: 0;
   pointer-events: none;
+  transform: scale(var(--envelope-scale));
+  transform-origin: center;
 }
 
 .envelope-front::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 25%, #d9c69f 0%, #8c7657 46%, #3b3025 100%);
-  clip-path: polygon(0 100%,50% 35%,100% 100%);
-  opacity: .82;
+  display: none;
 }
 
 .envelope-address {
-  position: absolute;
-  z-index: 4;
-  inset: auto 16px 31px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  color: #f0dfbd;
-  text-shadow: 0 2px 6px #000c;
-  font: 9px monospace;
-  letter-spacing: .1em;
-  pointer-events: none;
+  display: none;
 }
 
 .seal {
@@ -363,9 +360,9 @@ nav {
 }
 
 .open-letter::after {
-  content: 'OPEN YOUR LETTER ↗';
+  content: none;
   position: absolute;
-  bottom: 160px;
+  bottom: 126px;
   left: 0;
   width: 100%;
   color: #fff5e3;
@@ -375,11 +372,11 @@ nav {
 }
 
 .is-complete .open-letter::after {
-  content: 'WRITE ANOTHER LETTER ↗';
+  content: none;
 }
 
-.envelope:not(.is-open):hover .letter {
-  transform: translateY(-12px) rotate(-1deg);
+#envelope:not(.is-open):hover > .letter {
+  transform: translate(-50%, -12px) scale(var(--letter-scale)) rotate(-1deg);
 }
 
 .open-letter:focus-visible {
@@ -398,7 +395,7 @@ nav {
 }
 
 .letter-placeholder {
-  height: 240px;
+  height: 500px;
 }
 
 .letter-dialog {
@@ -1004,6 +1001,11 @@ footer p {
 
   .envelope {
     padding-inline: 18px;
+    padding-top: 58px;
+  }
+
+  .open-letter::after {
+    bottom: 98px;
   }
 
   .row {
@@ -1086,6 +1088,7 @@ footer p {
 
   .envelope {
     padding-inline: 14px;
+    padding-top: 52px;
   }
 
   .letter {
