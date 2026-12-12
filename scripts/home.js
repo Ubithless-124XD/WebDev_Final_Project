@@ -1,16 +1,9 @@
-const motionButton = document.querySelector('#motion');
 const depthVideo = document.querySelector('#depth-video');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reducedMotion.matches;
 
 function applyMotion() {
   document.body.classList.toggle('motion-paused', paused);
-
-  if (motionButton) {
-    motionButton.setAttribute('aria-pressed', String(paused));
-    motionButton.setAttribute('aria-label', paused ? 'Play bottom background video' : 'Pause bottom background video');
-    motionButton.textContent = paused ? 'Play video ▷' : 'Pause video Ⅱ';
-  }
 
   if (!depthVideo) return;
 
@@ -19,18 +12,6 @@ function applyMotion() {
     // The poster remains visible when the browser blocks autoplay.
   });
 }
-
-if (motionButton) {
-  motionButton.addEventListener('click', () => {
-    paused = !paused;
-    applyMotion();
-  });
-}
-
-reducedMotion.addEventListener('change', (event) => {
-  paused = event.matches;
-  applyMotion();
-});
 
 if (depthVideo) {
   depthVideo.addEventListener('loadeddata', () => {
@@ -60,7 +41,6 @@ document.querySelectorAll('.forest-scene img').forEach((image) => {
   });
 });
 
-applyMotion();
 
 const navbar = document.querySelector('header nav');
 const heroSurface = document.querySelector('.surface');
